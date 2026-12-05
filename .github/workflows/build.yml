@@ -38,7 +38,7 @@ concurrency:
 jobs:
   check:
     name: check
-    uses: divbast/ci/.github/workflows/app-check.yml@5ec44e89ff8d598658bb1164f7c3cc894ec9ca62 # v5.22.0
+    uses: divbast/ci/.github/workflows/app-check.yml@60142dd1633bdc874d7c2f75f2ec7e4de62bf8b4 # v5.23.0
     with:
       # PHPStan, which lint runs over the bootstrap, the health probe and
       # the acceptance suite's in-container subcommands
@@ -78,7 +78,7 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main'
       && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
-    uses: divbast/ci/.github/workflows/app-publish.yml@5ec44e89ff8d598658bb1164f7c3cc894ec9ca62 # v5.22.0
+    uses: divbast/ci/.github/workflows/app-publish.yml@60142dd1633bdc874d7c2f75f2ec7e4de62bf8b4 # v5.23.0
     with:
       image: ghcr.io/divbast/baikal
       version-arg: BAIKAL_VERSION
