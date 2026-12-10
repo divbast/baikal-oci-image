@@ -9,13 +9,12 @@
 name: renovate
 
 on:
-  # Every morning. This cron is Renovate's only clock: neither the preset nor
+  # Every 6 hours. This cron is Renovate's only clock: neither the preset nor
   # renovate.json sets a schedule for the whole repository, so a run GitHub
   # starts late still opens its pull requests instead of finding itself
-  # outside a window. 16:40 UTC is 03:40 in Melbourne under daylight saving,
-  # 02:40 outside it.
+  # outside a window.
   schedule:
-    - cron: '40 16 * * *'
+    - cron: '40 4,10,16,22 * * *'
   # A tick on the Dependency Dashboard takes effect now, not tomorrow.
   issues:
     types: [edited]
