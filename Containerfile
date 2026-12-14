@@ -7,16 +7,31 @@ ARG BAIKAL_VERSION=0.13.1
 ARG BAIKAL_SHA256=c24875733394dcf4f2f95bb18dac0e9eacc4392082e1960f08122c18304ccd56
 ARG RUNTIME_IMAGE=gcr.io/distroless/cc-debian13:nonroot@sha256:147226966a55b5d45e282d5c504872f2b0abcc2ef2a3a7eba44f8e175f872bdd
 
-FROM debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS fetch
+# Docker Hardened Images' git, by digest, from Docker's own build of
+# Debian: of DHI's images, it is the one that ships curl, its
+# certificates and the shell this stage runs, and git sits idle. unzip
+# is the one package the stage adds, from DHI's own repository alone:
+# Debian's sources are deleted first, so apt takes nothing DHI does not
+# build, and fails on anything it lacks rather than falling back. It is
+# apt.toml's fetch stage, installed by ci's apt-locked at exactly the
+# builds apt.lock.json locks for the architecture, every dependency
+# included, and nothing more: divbast-apt-lock resolves the lock, and
+# Renovate moves apt.toml, the image and the lock in one pull request.
+# apt-locked comes from the named build context divbast-ci, the .ci
+# checkout, which ci's builds and `just build` pass. The image takes
+# nothing from this stage but Baikal's own files and /data.
+FROM dhi.io/git:2.47.3-debian13-dev@sha256:b62a5d79ec6ae2ecca97a1a0c884c0213d3fd13becc12857e0c9a35bad9b8475 AS fetch
 ARG BAIKAL_VERSION
 ARG BAIKAL_SHA256
-# DL3008 asks for apt versions to be pinned. The base is pinned by digest, and
-# unzip, curl and their certificates only fetch and unpack Baikal here: the
-# image takes nothing from this stage but Baikal's own files and /data.
-# hadolint ignore=DL3008
-RUN set -eux; \
-    apt-get update; \
-    apt-get install -y --no-install-recommends unzip ca-certificates curl; \
+ARG TARGETARCH
+# divbast-ci is the named build context ci's builds pass, which hadolint cannot know
+# hadolint ignore=DL3022
+COPY --from=divbast-ci share/apt-lock/apt-locked /usr/local/bin/
+COPY apt.lock.json /tmp/
+SHELL ["/bin/bash", "-euo", "pipefail", "-c"]
+RUN set -x; \
+    rm /etc/apt/sources.list.d/debian.sources; \
+    apt-locked install fetch; \
     rm -rf /var/lib/apt/lists/*; \
     curl -fsSL -o /tmp/baikal.zip \
     "https://github.com/sabre-io/Baikal/releases/download/${BAIKAL_VERSION}/baikal-${BAIKAL_VERSION}.zip"; \

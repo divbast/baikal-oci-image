@@ -169,15 +169,27 @@ breaking change.
   acceptance suite imports ci's `harness` and `contract` from `.ci`,
   through `go.mod`'s replace. A change to ci reaches this repository only
   through the Renovate PR that moves every pin of it at once, and
-  `just setup` refuses workflows that call ci at more than one commit
+  `just setup` refuses workflows that call ci at more than one commit.
+  The fetch stage installs `unzip` with ci's `apt-locked`, which builds
+  copy from the named build context `divbast-ci`, the `.ci` checkout, at
+  exactly the build `apt.lock.json` records; ci's `divbast-apt-lock`
+  writes the lock from `apt.toml` (`go -C .ci run ./cmd/divbast-apt-lock
+  -C ..`, with `DHI_USERNAME` and `DHI_TOKEN` set), and `just lint` fails
+  until the lock is `apt.toml`'s. `cmd/divbast-ci-checkout` is a
+  byte-for-byte copy of ci's, which Renovate's lock task runs to put
+  `.ci` at the pinned commit where just is not installed
 - **divbast/frankenphp** builds the FrankenPHP binary, as above
 - **divbast/renovate-config** holds the presets `renovate.json` extends.
   `renovate.json` adds only Baikal's release manager, with the rules that
   go with it, and ignores `ghcr.io/divbast/baikal`: the acceptance suite
-  pins two published images by digest as history, and they never move
+  pins two published images by digest as history, and they never move.
+  The presets move `apt.toml`'s root, image and index date and regenerate
+  `apt.lock.json` in the same pull request
 - **divbast/infra** manages the `renovate` environment, the App's client ID
   and private key in it, the `BAIKAL_AUTOMERGE` kill switch, which it
-  creates and then never sets again, and this repository's rulesets. The
+  creates and then never sets again, the Docker Hardened Images login
+  (`DHI_USERNAME`, `DHI_TOKEN`) that the build, the lint and Renovate pass
+  to ci for `dhi.io`, and this repository's rulesets. The
   `divbast-renovate` App itself, its permissions and its installation are
   set up by hand, outside infra
 
@@ -187,8 +199,9 @@ breaking change.
   pin, then install the pinned toolchain and PHPStan. One command on a
   fresh clone, and again whenever the pin moves; `just lint` fails, naming
   it, when `.ci` is not at the pinned commit (`ci-fresh`)
-- `just build` — build the image locally. Needs no token. Unlike CI, it
-  does not verify the images it builds from
+- `just build` — build the image locally. Needs no GitHub token, but a
+  Docker logged in to `dhi.io`, where the fetch stage's image is. Unlike
+  CI, it does not verify the images it builds from
 - `just test` — build, then run the Go acceptance suite against it, through
   `divbast-testcount`, which fails a run in which any test skipped
 - `just lint` — from common.just, `ci-fresh`, pinact, zizmor, actionlint,
@@ -220,8 +233,9 @@ breaking change.
 - **Go is here for the acceptance suite, the upgrade guard's test and
   divbast/ci's tools.** `test/acceptance` is the acceptance suite, on ci's
   harness and contract; `test/upstreamupgrade` runs
-  `test/upstream-upgrade-api.sh` over fixtures; and the shared recipes
-  build ci's tools from `.ci`. `GOTOOLCHAIN=local` keeps it the pinned Go,
+  `test/upstream-upgrade-api.sh` over fixtures; `cmd/divbast-ci-checkout`
+  is ci's checkout command, for Renovate's lock task; and the shared
+  recipes build ci's tools from `.ci`. `GOTOOLCHAIN=local` keeps it the pinned Go,
   never one a `go.mod` would download. `GOFLAGS=-mod=readonly`, because
   Composer's `vendor/` sits at the root, where Go would take it for a Go
   vendor directory, since `go.mod` here has a `require`

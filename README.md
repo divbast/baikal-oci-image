@@ -204,13 +204,15 @@ and back up before you move the tag.
 
 ## Dependency updates
 
-Every input the Containerfile names is pinned: the fetch stage's Debian
-image and the distroless runtime by digest, the FrankenPHP binary by the
-digest of `ghcr.io/divbast/frankenphp:baikal`, and Baikal by version and
-checksum. Three packages the fetch stage installs are not: `curl`, `unzip`
-and `ca-certificates`, with what they depend on, come from Debian's archive
-as it stands on the day of the build. They only fetch Baikal's release and
-unpack it; the image takes nothing from that stage but Baikal's own files.
+Every input the Containerfile names is pinned: the fetch stage's Docker
+Hardened Images (DHI) git image and the distroless runtime by digest, the
+FrankenPHP binary by the digest of `ghcr.io/divbast/frankenphp:baikal`, and
+Baikal by version and checksum. The image brings curl and its
+certificates, which fetch Baikal's release. The one package the fetch
+stage installs, `unzip`, comes from DHI's own Debian repository at the
+exact build, and with the sha256, that `apt.lock.json` records for each
+architecture; `apt.toml` names it, and Renovate moves it and regenerates
+the lock. The image takes nothing from that stage but Baikal's own files.
 
 The binary's own inputs, PHP, Caddy, its plugins, xcaddy and
 static-php-cli, are pinned in divbast/frankenphp, which also fails its
@@ -361,8 +363,10 @@ never reaches an image built here.
 With [mise](https://mise.jdx.dev/), PHP 8.5 with Composer, and Docker:
 `just setup` checks divbast/ci out into `.ci/` at the commit the workflows
 pin and installs the toolchain, and `just ci` runs every gate, the image
-build included. The build itself needs no token, and, unlike CI, does not verify the FrankenPHP
-binary's attestation: it builds from whatever digest the Containerfile
+build included. The build needs no GitHub token, but Docker must be
+logged in to `dhi.io` (`docker login dhi.io`) with a Docker Hardened
+Images account, since the fetch stage builds from a DHI image. Unlike CI,
+it does not verify the FrankenPHP binary's attestation: it builds from whatever digest the Containerfile
 names. `just scan` reads the published image with
 [skopeo](https://github.com/containers/skopeo), which must be on `PATH`.
 The lint gates that call GitHub read a token from `GITHUB_TOKEN` and
