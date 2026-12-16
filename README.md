@@ -250,9 +250,11 @@ opening and rebasing pull requests for a person to merge:
 
     gh variable set BAIKAL_AUTOMERGE --body disabled
 
-After a merge it rebases every open update the merge left behind, so each is
-tested again against the new `main` before it merges. It merges with a
-squash, which GitHub signs, because `main` accepts only signed commits.
+Each green update joins the merge queue of `main`, which tests it on top of
+`main` and merges it with a squash, which GitHub signs, because `main`
+accepts only signed commits. Renovate rebases an open update only when it
+conflicts with `main`. A pull request that fails in the queue is marked red
+until its next commit.
 
 **At most one new image a day.** A merge does not publish. The daily `build`
 run publishes `main` if anything merged since the last image, so however many
