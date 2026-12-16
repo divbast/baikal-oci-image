@@ -191,8 +191,8 @@ and `config/baikal.yaml` and `Specific/db/db.sqlite` are one restore unit. If
 the upgrade fails, the container refuses to start and logs why; restore the
 backup.
 
-A new Baikal release reaches `:latest` on its own: Renovate merges it once
-every check passes, and the next daily image carries it. To choose when your
+A new Baikal release reaches `:latest` on its own: Renovate adds it to the
+merge queue once every check passes, and the next daily image carries it. To choose when your
 `/data` migrates, pin a version tag such as `:0.13.0` rather than `:latest`,
 and back up before you move the tag.
 
@@ -240,19 +240,21 @@ pull requests Renovate opens here are:
 - A release of divbast/ci arrives as one pull request that moves every
   workflow's pin of it together.
 
-Renovate merges its own pull requests once every check on one has passed,
-majors and Baikal releases included, while the repository variable
-`BAIKAL_AUTOMERGE` is `enabled`. Two kinds first wait for someone to
-approve them on the Dependency Dashboard: a new major version of
+Renovate adds its pull requests to the merge queue once every check on one
+has passed, majors and Baikal releases included, while the repository
+variable `BAIKAL_AUTOMERGE` is `enabled`. Two kinds first wait for someone
+to approve them on the Dependency Dashboard: a new major version of
 divbast/ci, and a raise of `go.mod`'s `go` line. Any other value of the
-variable, or none, stops merging from the next run, and Renovate goes on
+variable, or none, stops queueing from the next run, and Renovate goes on
 opening and rebasing pull requests for a person to merge:
 
     gh variable set BAIKAL_AUTOMERGE --body disabled
 
-After a merge it rebases every open update the merge left behind, so each is
-tested again against the new `main` before it merges. It merges with a
-squash, which GitHub signs, because `main` accepts only signed commits.
+Each green update joins the merge queue of `main`, which tests it on top of
+`main` and merges it with a squash, which GitHub signs, because `main`
+accepts only signed commits. Renovate rebases an open update only when it
+conflicts with `main`. A pull request that fails in the queue is marked red
+until its next commit.
 
 **At most one new image a day.** A merge does not publish. The daily `build`
 run publishes `main` if anything merged since the last image, so however many

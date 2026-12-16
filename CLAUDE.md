@@ -90,18 +90,16 @@ breaking change.
   Containerfile does not pick them up. **Renovate is the update path**: it runs
   every morning, after every merge to main and whenever CI finishes on one
   of its branches, from `.github/workflows/renovate.yml`, which calls
-  divbast/ci's `renovate.yml`, as the org's `divbast-renovate` App. After a
-  merge it rebases every
-  open PR left behind main, since GitHub re-runs no checks when a base moves
-  and a green check on a stale base proves nothing. **It merges its own
-  PRs** once every check passes, with a squash, while the repository
-  variable `BAIKAL_AUTOMERGE` is `enabled`; any other value stops merging from
-  the next run, and a new divbast/ci major, or a raise of `go.mod`'s `go`
-  line, waits for approval on the Dependency Dashboard. A Baikal release
-  arrives with
-  `BAIKAL_SHA256` already computed from the release asset, and a digest bump
-  arrives as a pull request that leaves a record of what moved and
-  when, which a blind rebuild does not. Trivy cannot see FrankenPHP's own
+  divbast/ci's `renovate.yml`, as the org's `divbast-renovate` App. **Each
+  green update joins main's merge queue**, which tests it on top of main and
+  merges it with a squash, while the repository variable `BAIKAL_AUTOMERGE`
+  is `enabled`; any other value stops queueing from the next run. Renovate
+  rebases an open PR only when it conflicts with main, and a PR that fails
+  in the queue is marked red until its next commit. A new divbast/ci major,
+  or a raise of `go.mod`'s `go` line, waits for approval on the Dependency
+  Dashboard. A Baikal release arrives with `BAIKAL_SHA256` already computed
+  from the release asset, and a digest bump arrives as a pull request that
+  leaves a record of what moved and when, which a blind rebuild does not. Trivy cannot see FrankenPHP's own
   advisories — divbast/frankenphp's build replaces the module with a local
   path, so the binary records no version for it to match — which makes the
   PR moving the `ghcr.io/divbast/frankenphp:baikal` digest the only way
