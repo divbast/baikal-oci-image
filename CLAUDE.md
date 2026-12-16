@@ -97,11 +97,9 @@ breaking change.
   rebases an open PR only when it conflicts with main, and a PR that fails
   in the queue is marked red until its next commit. A new divbast/ci major,
   or a raise of `go.mod`'s `go` line, waits for approval on the Dependency
-  Dashboard. A Baikal release
-  arrives with
-  `BAIKAL_SHA256` already computed from the release asset, and a digest bump
-  arrives as a pull request that leaves a record of what moved and
-  when, which a blind rebuild does not. Trivy cannot see FrankenPHP's own
+  Dashboard. A Baikal release arrives with `BAIKAL_SHA256` already computed
+  from the release asset, and a digest bump arrives as a pull request that
+  leaves a record of what moved and when, which a blind rebuild does not. Trivy cannot see FrankenPHP's own
   advisories — divbast/frankenphp's build replaces the module with a local
   path, so the binary records no version for it to match — which makes the
   PR moving the `ghcr.io/divbast/frankenphp:baikal` digest the only way
