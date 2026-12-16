@@ -25,7 +25,7 @@ concurrency:
 jobs:
   stall:
     name: stall
-    uses: divbast/ci/.github/workflows/stall.yml@b671115b1283c876ce53a17fdad569205358c4cc # v7.8.0
+    uses: divbast/ci/.github/workflows/stall.yml@0a4dce22208d0b79c1737adb6cbc4b080977746c # v7.10.0
     with:
       published: ghcr.io/divbast/baikal:latest
       slot-workflow: build.yml
