@@ -5,7 +5,7 @@
 # The acceptance suite and the upgrade guard's test, and divbast/ci's
 # tools, which ci-fresh builds before it checks .ci
 "core:go" = "1.27.5"
-"aqua:golangci/golangci-lint" = "2.15.0"
+"aqua:golangci/golangci-lint" = "2.16.0"
 
 "aqua:hadolint/hadolint" = "2.16.1"
 "aqua:koalaman/shellcheck" = "0.12.0"
