@@ -20,7 +20,7 @@ ARG RUNTIME_IMAGE=gcr.io/distroless/cc-debian13:nonroot@sha256:147226966a55b5d45
 # apt-locked comes from the named build context divbast-ci, the .ci
 # checkout, which ci's builds and `just build` pass. The image takes
 # nothing from this stage but Baikal's own files and /data.
-FROM dhi.io/git:2.47.3-debian13-dev@sha256:bb14aac7f242066897af622d19273be09fc0102bfe3b02a5d7b21edf9bf990f6 AS fetch
+FROM dhi.io/git:2.47.3-debian13-dev@sha256:633174622aff970269ce7a38a5c381f65873c5db09816eda62c36c09de3e9172 AS fetch
 ARG BAIKAL_VERSION
 ARG BAIKAL_SHA256
 ARG TARGETARCH
