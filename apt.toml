@@ -22,6 +22,6 @@ date = "20261219000000"
 # which check it; unzip is the one tool it lacks.
 [[stage]]
 name = "fetch"
-image = "dhi.io/git:2.47.3-debian13-dev@sha256:633174622aff970269ce7a38a5c381f65873c5db09816eda62c36c09de3e9172"
+image = "dhi.io/git:2.47.3-debian13-dev@sha256:d52850df4b7ebfb2e9fbd4c22c7fb3d5b9a557bf3d9ae08694b1977d0b42db98"
 kind = "install"
 packages = ["unzip=6.0-29+deb13u1+dhi1"]
