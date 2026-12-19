@@ -23,14 +23,6 @@
       "labels": ["baikal"]
     },
     {
-      "description": "DHI's git image, the Containerfile's fetch stage and apt.toml's image for it, moves in the pull request of divbast/renovate-config's DHI images and packages group, with apt.toml's roots and index date. Both files name the image, and divbast-apt-lock -check fails unless they pin the same digest, so a pull request that moved only one of them fails until the other merges. The group moves both in one pull request and resolves the lock once on the whole set.",
-      "matchDatasources": ["docker"],
-      "matchPackageNames": ["dhi.io/git"],
-      "groupName": "DHI images and packages",
-      "separateMajorMinor": false,
-      "separateMultipleMajor": false
-    },
-    {
       "description": "Never propose a new hash for a Baikal version already pinned. An archive swapped under the same version is a supply-chain alarm, not an update, and the daily canary's sha256sum -c goes red on it instead.",
       "matchDepNames": ["sabre-io/Baikal"],
       "matchUpdateTypes": ["digest"],
