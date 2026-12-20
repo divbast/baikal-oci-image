@@ -8,7 +8,7 @@
       "arm64": [
         {"package": "unzip=6.0-29+deb13u1+dhi1", "sha256": "632e83eff5d3c670489652ae2f2a04772f2ceed03bc98ca50aa89314b64a3dec"}
       ],
-      "inputs": "sha256:32d372671fc935e9fb743ef306437d24f4e125f63f52ba972a03328a1ec57492"
+      "inputs": "sha256:2c5b4bb5d8ccd9a0f8541e4c72dd0bea5b2b7d8131774be56bc60cb892c61f89"
     }
   }
 }
