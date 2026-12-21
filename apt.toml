@@ -15,7 +15,7 @@
 [index]
 url = "https://dhi.io/deb/debian/main"
 suite = "trixie"
-date = "20261220000000"
+date = "20261221000000"
 
 # What unpacks Baikal's release archive. DHI's git image brings curl and
 # its certificates, which download the archive, and bash and sha256sum,
