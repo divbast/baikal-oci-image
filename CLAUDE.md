@@ -152,6 +152,18 @@ breaking change.
 - The application tree stays root-owned and unwritten. Everything mutable lives
   in `/data`
 
+## Two Go modules
+
+- **`test/go.mod`** holds the acceptance suite, its probe and
+  `upstreamupgrade`, and replaces divbast/ci with `../.ci`. `renovate.json`
+  lists it in `ignorePaths` (the presets' list restated), and after each
+  move of ci's pin runs `go run ./cmd/divbast-ci-checkout` then `go -C test
+  mod tidy`
+- **The root module** holds `cmd/divbast-ci-checkout`, ci's file byte for
+  byte, and **never imports divbast/ci**, so Renovate, whose clone has no
+  `.ci`, can move its `go` line. `test/go.mod`'s `go` line does not follow
+  it. Code that imports ci goes under `test/`
+
 ## Where the shared parts live
 
 - **divbast/ci.** `just setup` checks it out into `.ci/`, which git and
@@ -165,7 +177,7 @@ breaking change.
   `test`, `archive`, `scan` and `app-lint`, and runs them from a recipe's
   body, never as a dependency, so it still parses before `.ci` exists. The
   acceptance suite imports ci's `harness` and `contract` from `.ci`,
-  through `go.mod`'s replace. A change to ci reaches this repository only
+  through `test/go.mod`'s replace. A change to ci reaches this repository only
   through the Renovate PR that moves every pin of it at once, and
   `just setup` refuses workflows that call ci at more than one commit.
   The fetch stage installs `unzip` with ci's `apt-locked`, which builds
@@ -236,7 +248,7 @@ breaking change.
   recipes build ci's tools from `.ci`. `GOTOOLCHAIN=local` keeps it the pinned Go,
   never one a `go.mod` would download. `GOFLAGS=-mod=readonly`, because
   Composer's `vendor/` sits at the root, where Go would take it for a Go
-  vendor directory, since `go.mod` here has a `require`
+  vendor directory once the root `go.mod` has a `require`
 - **`just lint` needs a running Docker daemon**, for `docker build --check`.
   `--check` is a buildx flag with no podman equivalent, so this one gate does
   not honour `ENGINE` and does not run without dockerd
