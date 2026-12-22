@@ -15,13 +15,13 @@
 [index]
 url = "https://dhi.io/deb/debian/main"
 suite = "trixie"
-date = "20261221000000"
+date = "20261222000000"
 
 # What unpacks Baikal's release archive. DHI's git image brings curl and
 # its certificates, which download the archive, and bash and sha256sum,
 # which check it; unzip is the one tool it lacks.
 [[stage]]
 name = "fetch"
-image = "dhi.io/git:2.47.3-debian13-dev@sha256:d52850df4b7ebfb2e9fbd4c22c7fb3d5b9a557bf3d9ae08694b1977d0b42db98"
+image = "dhi.io/git:2.47.3-debian13-dev@sha256:b96c61923dc9c782cbb4ab4ede519cb73b85c050c28dd3e36cf08f83b4e6b33f"
 kind = "install"
 packages = ["unzip=6.0-29+deb13u1+dhi1"]
