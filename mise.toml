@@ -29,7 +29,7 @@
 # would download
 GOTOOLCHAIN = "local"
 # Composer's vendor/ sits at the root, where Go would take it for a Go
-# vendor directory once a go.mod here has a require, and refuse to build.
+# vendor directory once the root go.mod has a require, and refuse to build.
 # readonly is the default outside vendor mode, and still refuses to edit
 # go.mod.
 GOFLAGS = "-mod=readonly"
