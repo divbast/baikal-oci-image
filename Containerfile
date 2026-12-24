@@ -48,7 +48,7 @@ FROM ${RUNTIME_IMAGE}
 
 # The binary divbast/frankenphp builds for this image, by digest. CI
 # refuses it unless that repository's own build on main attested it.
-COPY --from=ghcr.io/divbast/frankenphp:baikal@sha256:b170d78319ae66a48988c2dadd4cf43bcfa8be4cd0f6b4fb5d1efb3ce59361e4 --chmod=0755 /frankenphp /usr/local/bin/frankenphp
+COPY --from=ghcr.io/divbast/frankenphp:baikal@sha256:e73f73251f8a56371560e2c8f91fab5b7e2ef7e34695cff99aa5e46ddfedb0dd --chmod=0755 /frankenphp /usr/local/bin/frankenphp
 COPY --from=fetch --chown=root:root /build/baikal /var/www/baikal
 COPY --chown=root:root caddy/Caddyfile /etc/caddy/Caddyfile
 COPY --chown=root:root php/baikal.ini /etc/frankenphp/php.d/baikal.ini
