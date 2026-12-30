@@ -223,9 +223,9 @@ the binary is built. So a new `:baikal` digest can carry newer C code with
 no pin moved, and that is how fixes to those libraries arrive.
 
 A pin only moves through a pull request, and
-[Renovate](https://docs.renovatebot.com/) opens those. It runs every morning,
-after every merge to `main`, whenever CI finishes on one of its branches and
-when the Dependency Dashboard issue is edited, from
+[Renovate](https://docs.renovatebot.com/) opens those. It is scheduled every
+6 hours, and runs after every merge to `main`, whenever CI finishes on one
+of its branches and when the Dependency Dashboard issue is edited, from
 `.github/workflows/renovate.yml`, which calls divbast/ci's shared Renovate
 workflow, as the divbast org's `divbast-renovate` GitHub App, and reports on
 the Dependency Dashboard issue. Its settings are divbast/renovate-config's
@@ -254,7 +254,8 @@ Each green update joins the merge queue of `main`, which tests it on top of
 `main` and merges it with a squash, which GitHub signs, because `main`
 accepts only signed commits. Renovate rebases an open update only when it
 conflicts with `main`. A pull request that fails in the queue is marked red
-until its next commit.
+until its next commit. A scheduled Renovate run rebuilds a failed Renovate
+pull request, up to 3 times in 7 days, and then it waits for a person.
 
 **At most one new image a day.** A merge does not publish. The daily `build`
 run publishes `main` if anything merged since the last image, so however many
