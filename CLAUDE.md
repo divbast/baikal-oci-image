@@ -87,15 +87,18 @@ breaking change.
   libgcc-s1, libgomp1, libzstd1 and zlib1g, all executable code that takes CVEs.
   That obligation moves to the base image's own rebuilds — and **nothing in
   this repository collects them on its own.** Rebuilding an unchanged
-  Containerfile does not pick them up. **Renovate is the update path**: it runs
-  every morning, after every merge to main and whenever CI finishes on one
-  of its branches, from `.github/workflows/renovate.yml`, which calls
+  Containerfile does not pick them up. **Renovate is the update path**: it
+  is scheduled every 6 hours, and runs after every merge to main and
+  whenever CI finishes on one of its branches, from
+  `.github/workflows/renovate.yml`, which calls
   divbast/ci's `renovate.yml`, as the org's `divbast-renovate` App. **Each
   green update joins main's merge queue**, which tests it on top of main and
   merges it with a squash, while the repository variable `BAIKAL_AUTOMERGE`
   is `enabled`; any other value stops queueing from the next run. Renovate
   rebases an open PR only when it conflicts with main, and a PR that fails
-  in the queue is marked red until its next commit. A new divbast/ci major,
+  in the queue is marked red until its next commit. A scheduled Renovate run
+  rebuilds a failed Renovate pull request, up to 3 times in 7 days, and then
+  it waits for a person. A new divbast/ci major,
   or a raise of `go.mod`'s `go` line, waits for approval on the Dependency
   Dashboard. A Baikal release arrives with `BAIKAL_SHA256` already computed
   from the release asset, and a digest bump arrives as a pull request that
