@@ -3,12 +3,12 @@
   "stages": {
     "fetch": {
       "amd64": [
-        {"package": "unzip=6.0-29+deb13u1+dhi1", "sha256": "bf6a2dbc895697353944afdc91cf18cd808adafab06eb51b9caf87f9f6e8d17e"}
+        {"package": "unzip=6.0-29+deb13u1+dhi2", "sha256": "167fe96785a5646ba373fb9057be0a7686a49ebfab52083b862cf8c5f170c6a1"}
       ],
       "arm64": [
-        {"package": "unzip=6.0-29+deb13u1+dhi1", "sha256": "632e83eff5d3c670489652ae2f2a04772f2ceed03bc98ca50aa89314b64a3dec"}
+        {"package": "unzip=6.0-29+deb13u1+dhi2", "sha256": "a348c3752070f73f3ad1cc5286741b6d9b193db9437dbf02399311365976e59b"}
       ],
-      "inputs": "sha256:939f6e4b2ae2d60eceb7a2a850abe0bf25c922a83c1538b3cb5681f27a2bdaab"
+      "inputs": "sha256:8ed701c729a2f8fd19a40f9189d48dde9b85d766147f79090cc3b5a3b65cc9de"
     }
   }
 }

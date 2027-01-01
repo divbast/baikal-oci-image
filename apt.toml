@@ -24,4 +24,4 @@ date = "20261231000000"
 name = "fetch"
 image = "dhi.io/git:2.47.3-debian13-dev@sha256:47acac301b434e0155bbfa3b45684004e3ebcea793db3f8f88caf40a631d2e65"
 kind = "install"
-packages = ["unzip=6.0-29+deb13u1+dhi1"]
+packages = ["unzip=6.0-29+deb13u1+dhi2"]
